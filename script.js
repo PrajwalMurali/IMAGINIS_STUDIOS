@@ -18,7 +18,6 @@
         './assets/work/outdoor-fashion-03.jpg',
         './assets/work/outdoor-fashion-10.jpg',
         './assets/work/outdoor-fashion-12.jpg',
-        './assets/work/creative-group-portrait.jpg',
         './assets/work/puppy-portrait.jpg'
       ]
     },

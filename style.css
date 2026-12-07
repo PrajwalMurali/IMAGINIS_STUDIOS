@@ -1,33 +1,33 @@
 /* ==========================================================================
    IMAGINIS STUDIOS — Master Stylesheet
-   Dark cinematic theme with teal (#64ffda) & subtle warm amber (#f59e0b)
+   High-contrast monochrome black & white editorial studio theme
    ========================================================================== */
 
 :root {
   /* Palette */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-elevated: #161819;
-  --bg-card: rgba(22, 24, 25, 0.78);
-  --bg-glass: rgba(12, 13, 14, 0.76);
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-elevated: #121212;
+  --bg-card: rgba(18, 18, 18, 0.88);
+  --bg-glass: rgba(8, 8, 8, 0.85);
 
-  /* Accents */
-  --accent-teal: #64ffda;
-  --accent-teal-hover: #52e0bc;
-  --accent-teal-soft: rgba(100, 255, 218, 0.12);
-  --accent-teal-glow: rgba(100, 255, 218, 0.28);
-  --accent-amber: #f59e0b;
-  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  /* Monochrome Accents */
+  --accent-teal: #ffffff;
+  --accent-teal-hover: #e5e5e5;
+  --accent-teal-soft: rgba(255, 255, 255, 0.08);
+  --accent-teal-glow: rgba(255, 255, 255, 0.16);
+  --accent-amber: #d4d4d4;
+  --accent-amber-soft: rgba(255, 255, 255, 0.08);
 
-  /* Text (WCAG AA compliant on #0a0a0a / #111111) */
-  --text-primary: #f5f7f6;
-  --text-secondary: #b8c2c0;
-  --text-muted: #8b9694;
-  --text-on-accent: #071311;
+  /* Text (High-Contrast WCAG AAA/AA on #000000 / #0a0a0a) */
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --text-on-accent: #000000;
 
   /* Borders & Dividers */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-teal: rgba(100, 255, 218, 0.25);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-teal: rgba(255, 255, 255, 0.32);
 
   /* Typography */
   --font-display: 'Syne', sans-serif;
@@ -49,9 +49,9 @@
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 28px rgba(100, 255, 218, 0.18);
-  --shadow-amber-glow: 0 0 36px rgba(245, 158, 11, 0.14);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 28px rgba(255, 255, 255, 0.12);
+  --shadow-amber-glow: 0 0 36px rgba(255, 255, 255, 0.08);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -163,7 +163,7 @@ textarea {
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(100, 255, 218, 0.07) 0%, rgba(245, 158, 11, 0.025) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 68%);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 1;
@@ -216,15 +216,15 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--accent-teal);
-  color: var(--text-on-accent);
-  box-shadow: 0 4px 20px rgba(100, 255, 218, 0.22);
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.16);
 }
 
 .btn-primary:hover {
-  background: var(--accent-teal-hover);
+  background: #e5e5e5;
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(100, 255, 218, 0.36);
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.24);
 }
 
 .btn-ghost {
@@ -284,8 +284,8 @@ textarea {
   height: 40px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1.5px solid var(--accent-teal);
-  box-shadow: 0 0 12px rgba(100, 255, 218, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.14);
   flex-shrink: 0;
 }
 
@@ -491,31 +491,14 @@ textarea {
   position: absolute;
   inset: 0;
   z-index: 0;
-}
-
-.hero-bg-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.55) contrast(1.08);
-  transform: scale(1.02);
+  background: #000000;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 40%, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.88) 78%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.65) 0%, rgba(10, 10, 10, 0.25) 45%, var(--bg-primary) 100%);
-}
-
-.hero-ambient-glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 25% 30%, rgba(100, 255, 218, 0.08), transparent 45%),
-    radial-gradient(circle at 75% 25%, rgba(245, 158, 11, 0.07), transparent 42%);
-  pointer-events: none;
+    radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.08) 0%, rgba(10, 10, 10, 0.65) 48%, #000000 85%);
 }
 
 .hero-content {
@@ -532,8 +515,8 @@ textarea {
   height: 92px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--accent-teal);
-  box-shadow: 0 0 32px rgba(100, 255, 218, 0.25), 0 0 48px rgba(245, 158, 11, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.14);
   margin-bottom: 1.5rem;
 }
 
@@ -551,9 +534,9 @@ textarea {
   font-size: 0.8rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-teal);
-  background: rgba(100, 255, 218, 0.07);
-  border: 1px solid var(--border-teal);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
   padding: 0.4rem 1rem;
   border-radius: var(--radius-pill);
   margin-bottom: 1.5rem;
@@ -563,8 +546,8 @@ textarea {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-amber);
-  box-shadow: 0 0 10px var(--accent-amber);
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
 }
 
 .hero-title {
@@ -578,7 +561,7 @@ textarea {
 }
 
 .text-gradient {
-  background: linear-gradient(110deg, var(--accent-teal) 0%, #a5fff0 65%, var(--accent-amber) 100%);
+  background: linear-gradient(110deg, #ffffff 0%, #b8b8b8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -810,8 +793,8 @@ textarea {
   width: 108px;
   height: 108px;
   border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, var(--accent-teal), rgba(245, 158, 11, 0.55));
+  padding: 3px;
+  background: linear-gradient(135deg, #ffffff, #525252);
   margin-bottom: 1.35rem;
   flex-shrink: 0;
 }
@@ -822,7 +805,7 @@ textarea {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: #141818;
+  background: #141414;
 }
 
 .avatar-placeholder {
@@ -1016,9 +999,9 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-primary);
-  background: rgba(10, 10, 10, 0.76);
+  background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(245, 158, 11, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-pill);
 }
@@ -1524,8 +1507,8 @@ textarea {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--accent-teal);
-  box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.14);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
 }
 
 .form-group input[aria-invalid="true"],
@@ -1830,7 +1813,7 @@ textarea {
   align-items: center;
   gap: 0.75rem;
   padding: 0.95rem 1.35rem;
-  background: #121716;
+  background: #111111;
   border: 1px solid var(--accent-teal);
   border-radius: var(--radius-md);
   color: var(--text-primary);

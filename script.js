@@ -14,41 +14,36 @@
     portrait: {
       title: 'Portrait Photography',
       images: [
-        'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/812971/pexels-photo-812971.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
+        './assets/work/creative-group-portrait.jpg',
+        './assets/work/studio-fashion-portrait.jpg',
+        './assets/work/puppy-portrait.jpg'
       ]
     },
     eventphoto: {
       title: 'Event Photography',
       images: [
-        'https://images.pexels.com/photos/196667/pexels-photo-196667.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/21014/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/345119/pexels-photo-345119.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/755009/pexels-photo-755009.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/189296/pexels-photo-189296.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
+        './assets/work/stage-dance-event.jpg',
+        './assets/work/candid-pet-collage.jpg',
+        './assets/work/candid-collar.jpg',
+        './assets/work/candid-playtime.jpg'
       ]
     },
     commercialphoto: {
       title: 'Commercial Photography',
       images: [
-        'https://images.pexels.com/photos/298842/pexels-photo-298842.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/373678/pexels-photo-373678.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1092671/pexels-photo-1092671.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/97059/pexels-photo-97059.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1022929/pexels-photo-1022929.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
+        './assets/work/coca-cola-amber.jpg',
+        './assets/work/coca-cola-red.jpg',
+        './assets/work/earbuds-studio-1.jpg',
+        './assets/work/earbuds-before-after.jpg',
+        './assets/work/amul-product.jpg',
+        './assets/work/earbuds-clean.jpg'
       ]
     },
     fashionphoto: {
       title: 'Fashion Photography',
       images: [
-        'https://images.pexels.com/photos/1081686/pexels-photo-1081686.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/632192/pexels-photo-632192.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1031239/pexels-photo-1031239.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/374885/pexels-photo-374885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/459654/pexels-photo-459654.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
+        './assets/work/studio-fashion-portrait.jpg',
+        './assets/work/creative-group-portrait.jpg'
       ]
     },
     eventvideo: {
@@ -74,11 +69,10 @@
     commercialvideo: {
       title: 'Commercial Advertisements',
       images: [
-        'https://images.pexels.com/photos/57690/videographer-person-video-camera-57690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1591060/pexels-photo-1591060.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1926397/pexels-photo-1926397.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1541179/pexels-photo-1541179.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/3671357/pexels-photo-3671357.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
+        './assets/work/coca-cola-red.jpg',
+        './assets/work/coca-cola-amber.jpg',
+        './assets/work/earbuds-studio-2.jpg',
+        './assets/work/amul-product.jpg'
       ]
     },
     dronevideo: {

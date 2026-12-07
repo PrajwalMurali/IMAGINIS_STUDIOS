@@ -45,7 +45,13 @@
         './assets/work/earbuds-studio-1.jpg',
         './assets/work/earbuds-before-after.jpg',
         './assets/work/amul-product.jpg',
-        './assets/work/earbuds-clean.jpg'
+        './assets/work/earbuds-clean.jpg',
+        './assets/work/food-tandoori-platter.jpg',
+        './assets/work/food-cupcakes-flatlay.jpg',
+        './assets/work/food-spices-flatlay.jpg',
+        './assets/work/food-kheer-bowl.jpg',
+        './assets/work/food-cake-slice-01.jpg',
+        './assets/work/food-donuts-02.jpg'
       ]
     },
     fashionphoto: {

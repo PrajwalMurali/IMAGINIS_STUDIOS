@@ -14,8 +14,11 @@
     portrait: {
       title: 'Portrait Photography',
       images: [
+        './assets/work/outdoor-fashion-02.jpg',
+        './assets/work/outdoor-fashion-03.jpg',
+        './assets/work/outdoor-fashion-10.jpg',
+        './assets/work/outdoor-fashion-12.jpg',
         './assets/work/creative-group-portrait.jpg',
-        './assets/work/studio-fashion-portrait.jpg',
         './assets/work/puppy-portrait.jpg'
       ]
     },
@@ -42,8 +45,13 @@
     fashionphoto: {
       title: 'Fashion Photography',
       images: [
-        './assets/work/studio-fashion-portrait.jpg',
-        './assets/work/creative-group-portrait.jpg'
+        './assets/work/outdoor-fashion-07.jpg',
+        './assets/work/outdoor-fashion-01.jpg',
+        './assets/work/outdoor-fashion-13.jpg',
+        './assets/work/outdoor-fashion-14.jpg',
+        './assets/work/outdoor-fashion-08.jpg',
+        './assets/work/outdoor-fashion-11.jpg',
+        './assets/work/studio-fashion-portrait.jpg'
       ]
     },
     eventvideo: {

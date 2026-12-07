@@ -34,6 +34,12 @@
     commercialphoto: {
       title: 'Commercial Photography',
       images: [
+        './assets/work/knights-tale-smoke.jpg',
+        './assets/work/voyage-bottle.jpg',
+        './assets/work/voyage-bottle-box.jpg',
+        './assets/work/jewelry-set-flatlay.jpg',
+        './assets/work/jewelry-necklace-01.jpg',
+        './assets/work/jewelry-necklace-06.jpg',
         './assets/work/coca-cola-amber.jpg',
         './assets/work/coca-cola-red.jpg',
         './assets/work/earbuds-studio-1.jpg',
@@ -78,6 +84,8 @@
       title: 'Commercial Advertisements',
       images: [
         './assets/work/coca-cola-red.jpg',
+        './assets/work/knights-tale-smoke.jpg',
+        './assets/work/voyage-bottle-box.jpg',
         './assets/work/coca-cola-amber.jpg',
         './assets/work/earbuds-studio-2.jpg',
         './assets/work/amul-product.jpg'

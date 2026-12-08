@@ -170,7 +170,7 @@
   const drawerCloseBtn = document.getElementById('drawerCloseBtn');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
-  function setDrawerOpen(isOpen) {
+  function setDrawerOpen(isOpen, restoreFocus = true) {
     if (!mobileDrawer || !drawerBackdrop || !hamburgerBtn) return;
     mobileDrawer.classList.toggle('active', isOpen);
     drawerBackdrop.classList.toggle('active', isOpen);
@@ -181,7 +181,7 @@
 
     if (isOpen && drawerCloseBtn) {
       drawerCloseBtn.focus();
-    } else if (!isOpen) {
+    } else if (!isOpen && restoreFocus) {
       hamburgerBtn.focus();
     }
   }
@@ -190,13 +190,13 @@
     hamburgerBtn.addEventListener('click', () => setDrawerOpen(true));
   }
   if (drawerCloseBtn) {
-    drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false));
+    drawerCloseBtn.addEventListener('click', () => setDrawerOpen(false, true));
   }
   if (drawerBackdrop) {
-    drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+    drawerBackdrop.addEventListener('click', () => setDrawerOpen(false, true));
   }
   mobileNavLinks.forEach((link) => {
-    link.addEventListener('click', () => setDrawerOpen(false));
+    link.addEventListener('click', () => setDrawerOpen(false, false));
   });
 
   /* ------------------------------------------------------------------------
@@ -419,6 +419,26 @@
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) closeLightbox();
     });
+
+    // Touch swipe navigation on mobile
+    let touchStartX = 0;
+    lightboxModal.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    lightboxModal.addEventListener(
+      'touchend',
+      (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          stepLightbox(deltaX < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
 
     // Focus trap inside lightbox
     lightboxModal.addEventListener('keydown', (e) => {

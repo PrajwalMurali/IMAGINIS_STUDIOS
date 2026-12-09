@@ -568,7 +568,7 @@
       }
 
       // Replace with your exact Telegram @username (without @)
-      const TELEGRAM_USERNAME = 'imaginisstudios';
+      const TELEGRAM_USERNAME = 'THE27THDEVIL';
       const bookingText = [
         'New Shoot Inquiry — IMAGINIS STUDIOS',
         `Name: ${nameVal}`,

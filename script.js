@@ -579,7 +579,10 @@
       ].join('\n');
 
       const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(bookingText)}`;
-      window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+      const opened = window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = telegramUrl;
+      }
 
       showToast(`Opening Telegram to send your ${serviceVal} inquiry!`);
       contactForm.reset();

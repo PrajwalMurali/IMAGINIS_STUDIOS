@@ -567,7 +567,21 @@
         return;
       }
 
-      showToast(`Thank you, ${nameVal}! Your inquiry for ${serviceVal} has been received.`);
+      // Replace with your exact Telegram @username (without @)
+      const TELEGRAM_USERNAME = 'imaginisstudios';
+      const bookingText = [
+        'New Shoot Inquiry — IMAGINIS STUDIOS',
+        `Name: ${nameVal}`,
+        `Email: ${emailVal}`,
+        `Phone: ${phoneVal || 'Not provided'}`,
+        `Service: ${serviceVal}`,
+        `Details: ${messageVal}`
+      ].join('\n');
+
+      const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(bookingText)}`;
+      window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+
+      showToast(`Opening Telegram to send your ${serviceVal} inquiry!`);
       contactForm.reset();
     });
   }

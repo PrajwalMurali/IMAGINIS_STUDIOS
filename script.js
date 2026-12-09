@@ -567,8 +567,7 @@
         return;
       }
 
-      // Replace with your exact Telegram @username (without @)
-      const TELEGRAM_USERNAME = 'THE27THDEVIL';
+      const WHATSAPP_NUMBER = '918296129560';
       const bookingText = [
         'New Shoot Inquiry — IMAGINIS STUDIOS',
         `Name: ${nameVal}`,
@@ -578,13 +577,13 @@
         `Details: ${messageVal}`
       ].join('\n');
 
-      const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(bookingText)}`;
-      const opened = window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bookingText)}`;
+      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       if (!opened) {
-        window.location.href = telegramUrl;
+        window.location.href = whatsappUrl;
       }
 
-      showToast(`Opening Telegram to send your ${serviceVal} inquiry!`);
+      showToast(`Opening WhatsApp to send your ${serviceVal} inquiry!`);
       contactForm.reset();
     });
   }

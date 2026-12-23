@@ -288,10 +288,19 @@
 
   function getFilteredItemsForArc() {
     const all = Array.from(galleryItems);
-    if (activeFilter === 'all') {
-      return all.filter((el) => el.dataset.archive !== 'true');
+    let list =
+      activeFilter === 'all'
+        ? all.filter((el) => el.dataset.archive !== 'true').slice(0, 10)
+        : all.filter((el) => el.dataset.category === activeFilter);
+    // Ensure at least 8 cards so the 360-degree ring always looks full
+    if (list.length > 0 && list.length < 8) {
+      const base = [...list];
+      while (list.length < 8) {
+        list = list.concat(base);
+      }
+      list = list.slice(0, 8);
     }
-    return all.filter((el) => el.dataset.category === activeFilter);
+    return list;
   }
 
   function buildCurvedShowcase() {
@@ -355,41 +364,33 @@
 
   function layoutCurvedShowcase() {
     const n = curvedCards.length;
-    if (!n) return;
+    if (!n || !curvedTrack) return;
 
     const vw = window.innerWidth;
-    const radius = vw <= 480 ? 370 : vw <= 768 ? 460 : 620;
-    const angleStep = vw <= 480 ? 22 : 18;
-    const depthCurve = vw <= 480 ? 210 : 290;
+    const radius = vw <= 480 ? 235 : vw <= 768 ? 310 : 420;
+    const angleStep = 360 / n;
+    const ringRotation = -curvedCurrent * angleStep;
+
+    curvedTrack.style.transform = `translateZ(-${Math.round(radius * 0.42)}px) rotateX(-9deg) rotateY(${ringRotation.toFixed(2)}deg)`;
 
     curvedCards.forEach((card, i) => {
-      let d = (((i - curvedCurrent) % n) + n) % n;
-      if (d > n / 2) d -= n;
+      const cardAngle = i * angleStep;
+      const relRad = ((cardAngle + ringRotation) * Math.PI) / 180;
+      const depthFactor = Math.cos(relRad); // +1 at front, -1 at back
 
-      if (Math.abs(d) > 3.6) {
-        card.style.opacity = '0';
-        card.style.pointerEvents = 'none';
-        card.style.transform = 'translate3d(0, 0, -500px)';
-        return;
-      }
+      const brightness = depthFactor >= 0 ? 0.85 + 0.15 * depthFactor : 0.42 + 0.2 * (1 + depthFactor);
+      const opacity = depthFactor >= 0 ? 1 : 0.62 + 0.2 * (1 + depthFactor);
 
-      const angleDeg = d * angleStep;
-      const rad = (angleDeg * Math.PI) / 180;
-      const tx = Math.sin(rad) * radius;
-      const tz = (1 - Math.cos(rad)) * depthCurve - 95;
-      const ry = -angleDeg;
-      const opacity = Math.max(0, 1 - Math.max(0, Math.abs(d) - 2.35) * 0.85);
-
+      card.style.transform = `rotateY(${cardAngle.toFixed(2)}deg) translateZ(${radius}px)`;
       card.style.opacity = opacity.toFixed(3);
-      card.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
-      card.style.zIndex = String(Math.round(100 + tz));
-      card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+      card.style.filter = `brightness(${brightness.toFixed(2)})`;
+      card.style.pointerEvents = depthFactor > -0.2 ? 'auto' : 'none';
     });
   }
 
   function animateCurvedLoop() {
-    if (!isDraggingCurved && !isHoveringCurved && !prefersReducedMotion && curvedCards.length > 3) {
-      curvedTarget += 0.0028;
+    if (!isDraggingCurved && !isHoveringCurved && !prefersReducedMotion && curvedCards.length > 1) {
+      curvedTarget += 0.0032;
     }
     curvedCurrent += (curvedTarget - curvedCurrent) * 0.12;
     layoutCurvedShowcase();

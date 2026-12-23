@@ -262,26 +262,58 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Gallery Category Filters
+     7. Gallery Category Filters & Curated Collage Archive Toggle
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
+  const galleryActions = document.getElementById('galleryActions');
+  const toggleArchiveBtn = document.getElementById('toggleArchiveBtn');
+  let activeFilter = 'all';
+  let archiveExpanded = false;
+
+  function applyGalleryVisibility() {
+    galleryItems.forEach((item) => {
+      const isArchive = item.dataset.archive === 'true';
+      const matchesCategory = activeFilter === 'all' || item.dataset.category === activeFilter;
+      const shouldShow =
+        activeFilter === 'all'
+          ? !isArchive || archiveExpanded
+          : matchesCategory;
+      item.classList.toggle('is-hidden', !shouldShow);
+    });
+
+    if (galleryActions) {
+      galleryActions.classList.toggle('is-hidden', activeFilter !== 'all');
+    }
+  }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      activeFilter = btn.dataset.filter || 'all';
       filterBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-
-      galleryItems.forEach((item) => {
-        const matches = filter === 'all' || item.dataset.category === filter;
-        item.classList.toggle('is-hidden', !matches);
-      });
+      applyGalleryVisibility();
     });
   });
+
+  if (toggleArchiveBtn) {
+    const totalCount = galleryItems.length;
+    toggleArchiveBtn.querySelector('span').textContent = `View Full Archive (${totalCount} Works)`;
+
+    toggleArchiveBtn.addEventListener('click', () => {
+      archiveExpanded = !archiveExpanded;
+      toggleArchiveBtn.setAttribute('aria-expanded', String(archiveExpanded));
+      toggleArchiveBtn.querySelector('span').textContent = archiveExpanded
+        ? 'Show Curated Collage'
+        : `View Full Archive (${totalCount} Works)`;
+      applyGalleryVisibility();
+    });
+  }
+
+  applyGalleryVisibility();
 
   /* ------------------------------------------------------------------------
      8. Full-Screen Lightbox / Modal Gallery (Services + Gallery)

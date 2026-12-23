@@ -262,26 +262,200 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Gallery Category Filters & Curated Collage Archive Toggle
+     7. Gallery Category Filters, 3D Curved Showcase & Archive Toggle
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryGrid = document.getElementById('galleryGrid');
   const galleryItems = document.querySelectorAll('.gallery-item');
   const galleryActions = document.getElementById('galleryActions');
   const toggleArchiveBtn = document.getElementById('toggleArchiveBtn');
+
+  const curvedStage = document.getElementById('curvedStage');
+  const curvedTrack = document.getElementById('curvedTrack');
+  const curvedPrevBtn = document.getElementById('curvedPrevBtn');
+  const curvedNextBtn = document.getElementById('curvedNextBtn');
+
   let activeFilter = 'all';
   let archiveExpanded = false;
 
-  function applyGalleryVisibility() {
-    galleryItems.forEach((item) => {
-      const isArchive = item.dataset.archive === 'true';
-      const matchesCategory = activeFilter === 'all' || item.dataset.category === activeFilter;
-      const shouldShow =
-        activeFilter === 'all'
-          ? !isArchive || archiveExpanded
-          : matchesCategory;
-      item.classList.toggle('is-hidden', !shouldShow);
+  // 3D Curved Arc State
+  let curvedCards = [];
+  let curvedTarget = 0;
+  let curvedCurrent = 0;
+  let isDraggingCurved = false;
+  let isHoveringCurved = false;
+  let dragMoved = false;
+
+  function getFilteredItemsForArc() {
+    const all = Array.from(galleryItems);
+    if (activeFilter === 'all') {
+      return all.filter((el) => el.dataset.archive !== 'true');
+    }
+    return all.filter((el) => el.dataset.category === activeFilter);
+  }
+
+  function buildCurvedShowcase() {
+    if (!curvedTrack) return;
+    const sourceItems = getFilteredItemsForArc();
+    curvedTrack.innerHTML = '';
+    curvedCards = [];
+    curvedTarget = 0;
+    curvedCurrent = 0;
+
+    sourceItems.forEach((srcEl, idx) => {
+      const img = srcEl.querySelector('img');
+      const cat = srcEl.querySelector('.gallery-cat')?.textContent || '';
+      const title = srcEl.querySelector('h3')?.textContent || '';
+
+      const card = document.createElement('div');
+      card.className = 'curved-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Open ${title} in lightbox`);
+
+      const cardImg = document.createElement('img');
+      cardImg.src = img.src;
+      cardImg.alt = img.alt;
+      cardImg.loading = 'eager';
+
+      const overlay = document.createElement('div');
+      overlay.className = 'curved-card-overlay';
+      overlay.innerHTML = `<span>${cat}</span><h3>${title}</h3>`;
+
+      card.appendChild(cardImg);
+      card.appendChild(overlay);
+
+      const openFromArc = () => {
+        if (dragMoved) return;
+        const mapped = sourceItems.map((el) => {
+          const elImg = el.querySelector('img');
+          const elTitle = el.querySelector('h3')?.textContent || '';
+          const elCat = el.querySelector('.gallery-cat')?.textContent || '';
+          return {
+            src: elImg.src,
+            alt: elImg.alt,
+            caption: elCat ? `${elTitle} · ${elCat}` : elTitle
+          };
+        });
+        openLightbox('Selected Works', mapped, idx, card);
+      };
+
+      card.addEventListener('click', openFromArc);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFromArc();
+        }
+      });
+
+      curvedTrack.appendChild(card);
+      curvedCards.push(card);
+    });
+  }
+
+  function layoutCurvedShowcase() {
+    const n = curvedCards.length;
+    if (!n) return;
+
+    const vw = window.innerWidth;
+    const radius = vw <= 480 ? 370 : vw <= 768 ? 460 : 620;
+    const angleStep = vw <= 480 ? 22 : 18;
+    const depthCurve = vw <= 480 ? 210 : 290;
+
+    curvedCards.forEach((card, i) => {
+      let d = (((i - curvedCurrent) % n) + n) % n;
+      if (d > n / 2) d -= n;
+
+      if (Math.abs(d) > 3.6) {
+        card.style.opacity = '0';
+        card.style.pointerEvents = 'none';
+        card.style.transform = 'translate3d(0, 0, -500px)';
+        return;
+      }
+
+      const angleDeg = d * angleStep;
+      const rad = (angleDeg * Math.PI) / 180;
+      const tx = Math.sin(rad) * radius;
+      const tz = (1 - Math.cos(rad)) * depthCurve - 95;
+      const ry = -angleDeg;
+      const opacity = Math.max(0, 1 - Math.max(0, Math.abs(d) - 2.35) * 0.85);
+
+      card.style.opacity = opacity.toFixed(3);
+      card.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+      card.style.zIndex = String(Math.round(100 + tz));
+      card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+    });
+  }
+
+  function animateCurvedLoop() {
+    if (!isDraggingCurved && !isHoveringCurved && !prefersReducedMotion && curvedCards.length > 3) {
+      curvedTarget += 0.0028;
+    }
+    curvedCurrent += (curvedTarget - curvedCurrent) * 0.12;
+    layoutCurvedShowcase();
+    requestAnimationFrame(animateCurvedLoop);
+  }
+
+  if (curvedStage && curvedTrack) {
+    let startX = 0;
+    let startTarget = 0;
+
+    curvedStage.addEventListener('pointerdown', (e) => {
+      isDraggingCurved = true;
+      dragMoved = false;
+      startX = e.clientX;
+      startTarget = curvedTarget;
+      curvedStage.classList.add('is-dragging');
+      curvedStage.setPointerCapture(e.pointerId);
     });
 
+    curvedStage.addEventListener('pointermove', (e) => {
+      if (!isDraggingCurved) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      curvedTarget = startTarget - dx / 180;
+    });
+
+    const endDrag = (e) => {
+      if (!isDraggingCurved) return;
+      isDraggingCurved = false;
+      curvedStage.classList.remove('is-dragging');
+      if (curvedStage.hasPointerCapture(e.pointerId)) {
+        curvedStage.releasePointerCapture(e.pointerId);
+      }
+      setTimeout(() => {
+        dragMoved = false;
+      }, 60);
+    };
+
+    curvedStage.addEventListener('pointerup', endDrag);
+    curvedStage.addEventListener('pointercancel', endDrag);
+    curvedStage.addEventListener('mouseenter', () => {
+      isHoveringCurved = true;
+    });
+    curvedStage.addEventListener('mouseleave', () => {
+      isHoveringCurved = false;
+    });
+
+    curvedPrevBtn?.addEventListener('click', () => {
+      curvedTarget -= 1;
+    });
+    curvedNextBtn?.addEventListener('click', () => {
+      curvedTarget += 1;
+    });
+
+    buildCurvedShowcase();
+    requestAnimationFrame(animateCurvedLoop);
+  }
+
+  function applyGalleryVisibility() {
+    if (galleryGrid) {
+      galleryGrid.classList.toggle('is-hidden', !archiveExpanded);
+    }
+    galleryItems.forEach((item) => {
+      const matchesCategory = activeFilter === 'all' || item.dataset.category === activeFilter;
+      item.classList.toggle('is-hidden', !matchesCategory);
+    });
     if (galleryActions) {
       galleryActions.classList.toggle('is-hidden', activeFilter !== 'all');
     }
@@ -295,6 +469,7 @@
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
+      buildCurvedShowcase();
       applyGalleryVisibility();
     });
   });
@@ -307,7 +482,7 @@
       archiveExpanded = !archiveExpanded;
       toggleArchiveBtn.setAttribute('aria-expanded', String(archiveExpanded));
       toggleArchiveBtn.querySelector('span').textContent = archiveExpanded
-        ? 'Show Curated Collage'
+        ? 'Hide Full Archive'
         : `View Full Archive (${totalCount} Works)`;
       applyGalleryVisibility();
     });

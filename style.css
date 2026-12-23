@@ -895,55 +895,50 @@ textarea {
   background: var(--bg-section-alt);
 }
 
+.services-section .section-header {
+  margin-bottom: 2.25rem;
+}
+
 .service-group + .service-group {
-  margin-top: 4rem;
+  margin-top: 2.25rem;
 }
 
 .service-group-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 0.75rem;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
   border-bottom: 1.5px solid var(--border-light);
 }
 
 .service-group-header i {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: var(--copper);
 }
 
 .service-group-header h3 {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--teal);
 }
 
 .services-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.9rem;
 }
 
-.services-grid-4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
+.services-grid-4,
 .services-grid-5 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
-@media (max-width: 1080px) {
-  .services-grid-4,
-  .services-grid-5 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .services-grid-4,
   .services-grid-5 {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 }
 
@@ -953,22 +948,24 @@ textarea {
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: stretch;
   box-shadow: var(--shadow-soft);
   transition: transform var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med);
 }
 
 .service-card:hover,
 .service-card:focus-visible {
-  transform: translateY(-6px);
+  transform: translateY(-3px);
   border-color: var(--copper);
   box-shadow: var(--shadow-hover);
 }
 
 .service-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  min-height: 98px;
+  height: 100%;
   overflow: hidden;
   background: var(--teal-dark);
 }
@@ -977,6 +974,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   transition: transform 0.55s var(--ease-out);
 }
 
@@ -986,27 +984,27 @@ textarea {
 
 .media-badge {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
+  top: 0.45rem;
+  left: 0.45rem;
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
+  gap: 0.3rem;
+  font-size: 0.64rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--cream);
   background: rgba(26, 76, 89, 0.88);
   backdrop-filter: blur(6px);
   border: 1px solid var(--copper);
-  padding: 0.25rem 0.65rem;
+  padding: 0.18rem 0.5rem;
   border-radius: var(--radius-pill);
 }
 
 .media-badge i {
   color: var(--sand);
-  font-size: 0.65rem;
+  font-size: 0.58rem;
 }
 
 .service-overlay {
@@ -1028,38 +1026,55 @@ textarea {
 .overlay-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.1rem;
+  gap: 0.35rem;
+  padding: 0.38rem 0.7rem;
   border-radius: var(--radius-pill);
   background: var(--cream);
   color: var(--teal);
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.72rem;
 }
 
 .service-body {
-  padding: 1.35rem;
+  padding: 0.85rem 1.05rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  justify-content: center;
+  gap: 0.22rem;
 }
 
 .service-icon {
   color: var(--copper);
-  font-size: 1.15rem;
-  margin-bottom: 0.1rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.05rem;
 }
 
 .service-body h4 {
   font-family: var(--font-display);
-  font-size: 1.16rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--teal);
 }
 
 .service-body p {
-  font-size: 0.91rem;
+  font-size: 0.84rem;
+  line-height: 1.42;
   color: var(--text-body);
+}
+
+@media (max-width: 420px) {
+  .service-card {
+    grid-template-columns: 96px 1fr;
+  }
+  .service-body {
+    padding: 0.7rem 0.85rem;
+  }
+  .service-body h4 {
+    font-size: 0.96rem;
+  }
+  .service-body p {
+    font-size: 0.8rem;
+  }
 }
 
 /* ==========================================================================

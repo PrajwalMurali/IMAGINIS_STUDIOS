@@ -262,201 +262,26 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Gallery Category Filters, 3D Curved Showcase & Archive Toggle
+     7. Gallery Category Filters & Curated Collage Archive Toggle
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryGrid = document.getElementById('galleryGrid');
   const galleryItems = document.querySelectorAll('.gallery-item');
   const galleryActions = document.getElementById('galleryActions');
   const toggleArchiveBtn = document.getElementById('toggleArchiveBtn');
-
-  const curvedStage = document.getElementById('curvedStage');
-  const curvedTrack = document.getElementById('curvedTrack');
-  const curvedPrevBtn = document.getElementById('curvedPrevBtn');
-  const curvedNextBtn = document.getElementById('curvedNextBtn');
-
   let activeFilter = 'all';
   let archiveExpanded = false;
 
-  // 3D Curved Arc State
-  let curvedCards = [];
-  let curvedTarget = 0;
-  let curvedCurrent = 0;
-  let isDraggingCurved = false;
-  let isHoveringCurved = false;
-  let dragMoved = false;
-
-  function getFilteredItemsForArc() {
-    const all = Array.from(galleryItems);
-    let list =
-      activeFilter === 'all'
-        ? all.filter((el) => el.dataset.archive !== 'true').slice(0, 10)
-        : all.filter((el) => el.dataset.category === activeFilter);
-    // Ensure at least 8 cards so the 360-degree ring always looks full
-    if (list.length > 0 && list.length < 8) {
-      const base = [...list];
-      while (list.length < 8) {
-        list = list.concat(base);
-      }
-      list = list.slice(0, 8);
-    }
-    return list;
-  }
-
-  function buildCurvedShowcase() {
-    if (!curvedTrack) return;
-    const sourceItems = getFilteredItemsForArc();
-    curvedTrack.innerHTML = '';
-    curvedCards = [];
-    curvedTarget = 0;
-    curvedCurrent = 0;
-
-    sourceItems.forEach((srcEl, idx) => {
-      const img = srcEl.querySelector('img');
-      const cat = srcEl.querySelector('.gallery-cat')?.textContent || '';
-      const title = srcEl.querySelector('h3')?.textContent || '';
-
-      const card = document.createElement('div');
-      card.className = 'curved-card';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `Open ${title} in lightbox`);
-
-      const cardImg = document.createElement('img');
-      cardImg.src = img.src;
-      cardImg.alt = img.alt;
-      cardImg.loading = 'eager';
-
-      const overlay = document.createElement('div');
-      overlay.className = 'curved-card-overlay';
-      overlay.innerHTML = `<span>${cat}</span><h3>${title}</h3>`;
-
-      card.appendChild(cardImg);
-      card.appendChild(overlay);
-
-      const openFromArc = () => {
-        if (dragMoved) return;
-        const mapped = sourceItems.map((el) => {
-          const elImg = el.querySelector('img');
-          const elTitle = el.querySelector('h3')?.textContent || '';
-          const elCat = el.querySelector('.gallery-cat')?.textContent || '';
-          return {
-            src: elImg.src,
-            alt: elImg.alt,
-            caption: elCat ? `${elTitle} · ${elCat}` : elTitle
-          };
-        });
-        openLightbox('Selected Works', mapped, idx, card);
-      };
-
-      card.addEventListener('click', openFromArc);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openFromArc();
-        }
-      });
-
-      curvedTrack.appendChild(card);
-      curvedCards.push(card);
-    });
-  }
-
-  function layoutCurvedShowcase() {
-    const n = curvedCards.length;
-    if (!n || !curvedTrack) return;
-
-    const vw = window.innerWidth;
-    const radius = vw <= 480 ? 235 : vw <= 768 ? 310 : 420;
-    const angleStep = 360 / n;
-    const ringRotation = -curvedCurrent * angleStep;
-
-    curvedTrack.style.transform = `translateZ(-${Math.round(radius * 0.42)}px) rotateX(-9deg) rotateY(${ringRotation.toFixed(2)}deg)`;
-
-    curvedCards.forEach((card, i) => {
-      const cardAngle = i * angleStep;
-      const relRad = ((cardAngle + ringRotation) * Math.PI) / 180;
-      const depthFactor = Math.cos(relRad); // +1 at front, -1 at back
-
-      const brightness = depthFactor >= 0 ? 0.85 + 0.15 * depthFactor : 0.42 + 0.2 * (1 + depthFactor);
-      const opacity = depthFactor >= 0 ? 1 : 0.62 + 0.2 * (1 + depthFactor);
-
-      card.style.transform = `rotateY(${cardAngle.toFixed(2)}deg) translateZ(${radius}px)`;
-      card.style.opacity = opacity.toFixed(3);
-      card.style.filter = `brightness(${brightness.toFixed(2)})`;
-      card.style.pointerEvents = depthFactor > -0.2 ? 'auto' : 'none';
-    });
-  }
-
-  function animateCurvedLoop() {
-    if (!isDraggingCurved && !isHoveringCurved && !prefersReducedMotion && curvedCards.length > 1) {
-      curvedTarget += 0.0032;
-    }
-    curvedCurrent += (curvedTarget - curvedCurrent) * 0.12;
-    layoutCurvedShowcase();
-    requestAnimationFrame(animateCurvedLoop);
-  }
-
-  if (curvedStage && curvedTrack) {
-    let startX = 0;
-    let startTarget = 0;
-
-    curvedStage.addEventListener('pointerdown', (e) => {
-      isDraggingCurved = true;
-      dragMoved = false;
-      startX = e.clientX;
-      startTarget = curvedTarget;
-      curvedStage.classList.add('is-dragging');
-      curvedStage.setPointerCapture(e.pointerId);
-    });
-
-    curvedStage.addEventListener('pointermove', (e) => {
-      if (!isDraggingCurved) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) dragMoved = true;
-      curvedTarget = startTarget - dx / 180;
-    });
-
-    const endDrag = (e) => {
-      if (!isDraggingCurved) return;
-      isDraggingCurved = false;
-      curvedStage.classList.remove('is-dragging');
-      if (curvedStage.hasPointerCapture(e.pointerId)) {
-        curvedStage.releasePointerCapture(e.pointerId);
-      }
-      setTimeout(() => {
-        dragMoved = false;
-      }, 60);
-    };
-
-    curvedStage.addEventListener('pointerup', endDrag);
-    curvedStage.addEventListener('pointercancel', endDrag);
-    curvedStage.addEventListener('mouseenter', () => {
-      isHoveringCurved = true;
-    });
-    curvedStage.addEventListener('mouseleave', () => {
-      isHoveringCurved = false;
-    });
-
-    curvedPrevBtn?.addEventListener('click', () => {
-      curvedTarget -= 1;
-    });
-    curvedNextBtn?.addEventListener('click', () => {
-      curvedTarget += 1;
-    });
-
-    buildCurvedShowcase();
-    requestAnimationFrame(animateCurvedLoop);
-  }
-
   function applyGalleryVisibility() {
-    if (galleryGrid) {
-      galleryGrid.classList.toggle('is-hidden', !archiveExpanded);
-    }
     galleryItems.forEach((item) => {
+      const isArchive = item.dataset.archive === 'true';
       const matchesCategory = activeFilter === 'all' || item.dataset.category === activeFilter;
-      item.classList.toggle('is-hidden', !matchesCategory);
+      const shouldShow =
+        activeFilter === 'all'
+          ? !isArchive || archiveExpanded
+          : matchesCategory;
+      item.classList.toggle('is-hidden', !shouldShow);
     });
+
     if (galleryActions) {
       galleryActions.classList.toggle('is-hidden', activeFilter !== 'all');
     }
@@ -470,7 +295,6 @@
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      buildCurvedShowcase();
       applyGalleryVisibility();
     });
   });
@@ -483,7 +307,7 @@
       archiveExpanded = !archiveExpanded;
       toggleArchiveBtn.setAttribute('aria-expanded', String(archiveExpanded));
       toggleArchiveBtn.querySelector('span').textContent = archiveExpanded
-        ? 'Hide Full Archive'
+        ? 'Show Curated Collage'
         : `View Full Archive (${totalCount} Works)`;
       applyGalleryVisibility();
     });

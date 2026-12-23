@@ -64,57 +64,6 @@
         './assets/work/outdoor-fashion-11.jpg',
         './assets/work/studio-fashion-portrait.jpg'
       ]
-    },
-    eventvideo: {
-      title: 'Event Filming',
-      images: [
-        'https://images.pexels.com/photos/60597/pexels-photo-60597.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/528052/pexels-photo-528052.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/965421/pexels-photo-965421.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/260689/pexels-photo-260689.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/267431/pexels-photo-267431.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
-      ]
-    },
-    documentaryvideo: {
-      title: 'Documentary Videos',
-      images: [
-        'https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/3952238/pexels-photo-3952238.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1449797/pexels-photo-1449797.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/3561136/pexels-photo-3561136.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/266211/pexels-photo-266211.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
-      ]
-    },
-    commercialvideo: {
-      title: 'Commercial Advertisements',
-      images: [
-        './assets/work/coca-cola-red.jpg',
-        './assets/work/knights-tale-smoke.jpg',
-        './assets/work/voyage-bottle-box.jpg',
-        './assets/work/coca-cola-amber.jpg',
-        './assets/work/earbuds-studio-2.jpg',
-        './assets/work/amul-product.jpg'
-      ]
-    },
-    dronevideo: {
-      title: 'Drone Videography',
-      images: [
-        'https://images.pexels.com/photos/356004/pexels-photo-356004.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/747964/pexels-photo-747964.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/518244/pexels-photo-518244.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/135887/pexels-photo-135887.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/459111/pexels-photo-459111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
-      ]
-    },
-    highlightvideo: {
-      title: 'Highlight Videos',
-      images: [
-        'https://images.pexels.com/photos/7131499/pexels-photo-7131499.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/1489201/pexels-photo-1489201.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/3860247/pexels-photo-3860247.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/5369042/pexels-photo-5369042.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800',
-        'https://images.pexels.com/photos/5468192/pexels-photo-5468192.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=800'
-      ]
     }
   };
 
